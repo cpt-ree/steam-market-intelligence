@@ -60,6 +60,6 @@ def predict(request: PredictRequest):
 # This directory is empty in source control; the Docker build copies the
 # built frontend/dist contents here. Guarded so local development still
 # works fine before the frontend has ever been built.
-STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
+STATIC_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "static")
 if os.path.isdir(STATIC_DIR):
     app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
