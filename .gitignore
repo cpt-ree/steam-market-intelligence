@@ -1,0 +1,24 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+frontend/dist/
+
+# Raw and processed data (447MB raw file — never commit this; regenerate
+# games_processed.csv locally by running ml/clean_and_prepare_data.py)
+ml/data/games_march2025_cleaned.csv
+ml/data/games_processed.csv
+
+# Regeneratable training output (the deployed copy lives in
+# backend/app/artifacts/ and IS committed — see README)
+ml/artifacts/
+
+# Runtime SQLite file — recreated automatically when the app starts
+backend/predictions.db
+backend/app/predictions.db
+predictions.db
+
+.env
