@@ -17,9 +17,16 @@ const CATEGORY_OPTIONS = [
 ];
 
 const TAG_OPTIONS = [
-  "2D", "3D", "Atmospheric", "Pixel Graphics", "Story Rich", "Exploration",
-  "Funny", "Horror", "Multiplayer", "Singleplayer", "Puzzle", "Colorful",
-  "Cute", "First-Person", "Early Access",
+  "Indie", "Singleplayer", "Adventure", "Action", "Casual", "2D", "Simulation",
+  "Strategy", "Atmospheric", "RPG", "Puzzle", "Story Rich", "3D", "Exploration",
+  "Pixel Graphics", "Cute", "First-Person", "Colorful", "Multiplayer", "Fantasy",
+  "Horror", "Funny", "Anime", "Early Access", "Arcade", "Female Protagonist",
+  "Retro", "Relaxing", "Shooter", "Family Friendly", "Sci-fi", "Platformer",
+  "Action-Adventure", "Difficult", "Psychological Horror", "Open World", "Survival",
+  "Visual Novel", "Free to Play", "Controller", "Great Soundtrack", "Third Person",
+  "Co-op", "Comedy", "Stylized", "Mystery", "Realistic", "Dark", "Choices Matter",
+  "Top-Down", "Point & Click", "Combat", "Violent", "FPS", "Multiple Endings",
+  "Sandbox", "VR", "Cartoony", "Rogue-like", "Physics",
 ];
 
 const LANGUAGE_OPTIONS = [

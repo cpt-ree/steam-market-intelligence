@@ -40,6 +40,9 @@ class MLService:
         with open(os.path.join(ARTIFACTS_DIR, "tier_label_map.json")) as f:
             tier_label_map = json.load(f)
         self.tier_labels = [tier_label_map[str(i)] for i in range(len(tier_label_map))]
+        
+        with open(os.path.join(ARTIFACTS_DIR, "tier_decision_weights.json")) as f:
+            self.tier_decision_weights = json.load(f)
 
         # Safety check: the feature columns saved at training time must
         # exactly match what feature_engineering.py currently produces. If
@@ -76,7 +79,8 @@ class MLService:
 
         # --- Tier classification ---
         tier_probabilities = self.tier_model.predict_proba(feature_row)[0]
-        predicted_tier_index = int(np.argmax(tier_probabilities))
+        weighted_probabilities = tier_probabilities * np.array(self.tier_decision_weights)
+        predicted_tier_index = int(np.argmax(weighted_probabilities))
         predicted_tier = self.tier_labels[predicted_tier_index]
         tier_probabilities_by_label = {
             label: round(float(prob), 4)
